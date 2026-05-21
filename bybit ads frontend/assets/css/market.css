@@ -1,0 +1,489 @@
+/* --- 1. GLOBAL & LAYOUT --- */
+.bybit-market { border: 1px solid #e3e3e3; padding: 20px; border-radius: 12px; background: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.bybit-market__notice { margin-bottom: 12px; font-weight: 600; color: #444; font-size: 14px; }
+.bybit-market__form { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
+.bybit-market__row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.bybit-market__row--random { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
+.bybit-market__row--accounts { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-bottom: 1px solid #eee; padding-bottom: 12px; align-items: end; }
+
+/* --- 2. ACCOUNT BOX --- */
+.market-acc-box { border: 1px solid #e3e3e3; border-radius: 10px; padding: 10px 12px; background: #f9fafb; display: flex; flex-direction: column; gap: 6px; margin: 4px 0 10px 0; }
+.market-acc-box__header { display: flex; align-items: center; }
+.market-acc-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid #d1d5db !important; border-radius: 8px; background: #fff !important; color: #374151 !important; font-size: 13px; font-weight: 600; cursor: pointer; height: 36px; line-height: 1; box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important; transition: all 0.2s; }
+.market-acc-toggle:hover { border-color: #9ca3af !important; background: #f9fafb !important; }
+.market-acc-box__header.collapsed .acc-caret { transform: rotate(-90deg); }
+.acc-icon { font-size: 14px; } .acc-title { font-size: 13px; font-weight: 600; } .acc-caret { font-size: 11px; transition: transform 0.15s ease; color: #6b7280; }
+.market-acc-box__body { display: flex; flex-direction: column; gap: 8px; }
+
+/* --- 3. FILTER GRID SYSTEM --- */
+.bybit-market__row--filters {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.4fr) 130px 1fr;
+  grid-template-rows: auto auto; 
+  gap: 16px; 
+  align-items: end; 
+}
+
+/* TYPOGRAPHY STANDARDIZATION FOR LABELS */
+.market-filter-label,
+.bybit-market__side-label,
+.bybit-market__form label > span, 
+.bybit-market__payment-container .market-filter-label {
+    font-size: 13px !important;
+    font-weight: 700 !important; /* Đậm hơn chút để rõ ràng */
+    color: #1f2937 !important; /* Màu đen xám chuẩn UI */
+    margin-bottom: 6px !important;
+    display: block;
+    line-height: 1.4;
+    text-transform: none; /* Bỏ viết hoa nếu có */
+}
+
+/* 1. Side */
+.bybit-market__row--filters > .bybit-market__side { 
+    grid-row: 1; grid-column: 1; align-self: end; position: relative; padding-bottom: 0; margin-bottom: 0;
+}
+/* 2. Coin */
+.bybit-market__row--filters > label:nth-of-type(1) { 
+    grid-row: 1; grid-column: 2; align-self: end; 
+}
+/* 3. Action */
+.bybit-market__action { 
+  grid-row: 1; grid-column: 3; width: 100%; align-self: end; display: flex; align-items: flex-end; gap: 12px; padding-left: 12px;
+}
+/* 4. Fiat */
+.bybit-market__row--filters > label:nth-of-type(2) { 
+    grid-row: 2; grid-column: 1; align-self: end; margin-top: 18px; 
+}
+/* 5. Payment */
+.bybit-market__payment-container { 
+  grid-row: 2; grid-column: 2 / 4; min-width: 0; display: flex; flex-direction: column; align-self: end;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .bybit-market__row--filters { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; }
+  .bybit-market__row--filters > label:nth-of-type(1) { grid-column: 2; }
+  .bybit-market__action { grid-row: 3; grid-column: 1 / 3; padding-left: 0; }
+  .bybit-market__payment-container { grid-row: 2; grid-column: 2; }
+  .bybit-market__row--filters > label:nth-of-type(2) { margin-top: 0; }
+}
+@media (max-width: 768px) {
+  .bybit-market__row--filters { grid-template-columns: 1fr; }
+  .bybit-market__row--filters > * { grid-column: 1 !important; grid-row: auto !important; }
+  .bybit-market__payment-container { grid-row: auto !important; }
+  .bybit-market__action { padding-left: 0; }
+}
+
+/* --- 4. FORM CONTROLS STANDARDIZATION (Height 40px) --- */
+.bybit-market__form select, 
+.bybit-market__form input[type="text"], 
+.bybit-market__form input[type="number"],
+.market-filter-item select,
+.market-filter-item input {
+    height: 40px !important;
+    line-height: 38px !important; 
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    padding: 0 12px !important;
+    
+    /* FONT STYLE ĐỒNG BỘ */
+    font-size: 14px !important;
+    font-weight: 600 !important; /* Chữ đậm vừa phải đồng bộ */
+    color: #111827 !important; /* Màu đen đậm rõ nét */
+    background-color: #fff !important;
+    
+    box-sizing: border-box !important;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    margin: 0 !important;
+    -webkit-appearance: none; -moz-appearance: none; appearance: none; 
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+    background-position: right 0.5rem center !important;
+    background-repeat: no-repeat !important;
+    background-size: 1.5em 1.5em !important;
+}
+/* Placeholder Style */
+.bybit-market__form input::placeholder {
+    color: #9ca3af !important;
+    font-weight: 500 !important; /* Placeholder mảnh hơn chút */
+}
+
+.bybit-market__form input[type="number"] { background-image: none !important; }
+
+.bybit-market__form select:focus, 
+.bybit-market__form input:focus {
+    border-color: #f7a600 !important;
+    box-shadow: 0 0 0 3px rgba(247, 166, 0, 0.1) !important;
+    outline: none !important;
+}
+
+/* Side Switch */
+.bybit-market__side-switch { 
+    display: flex !important; width: 100%; background: #f3f4f6;
+    border-radius: 8px; padding: 4px !important; gap: 4px; 
+    height: 40px !important; align-items: center !important; 
+    box-sizing: border-box; border: 1px solid #e5e7eb;
+}
+.market-side-btn { 
+  flex: 1; border: none; border-radius: 6px; padding: 0 !important;
+  font-weight: 700; font-size: 13px; height: 30px !important; line-height: 30px !important; 
+  cursor: pointer; transition: all 0.15s ease; text-transform: uppercase; 
+  letter-spacing: 0.5px; display: block; text-align: center;
+  background-color: transparent !important; color: #6b7280 !important; margin: 0 !important; 
+}
+.market-side-btn:hover { background-color: rgba(0,0,0,0.03) !important; color: #374151 !important; }
+.market-side-btn.active.market-side-btn--buy { background-color: #10b981 !important; color: #fff !important; box-shadow: 0 1px 2px rgba(16, 185, 129, 0.3); }
+.market-side-btn.active.market-side-btn--sell { background-color: #ef4444 !important; color: #fff !important; box-shadow: 0 1px 2px rgba(239, 68, 68, 0.3); }
+
+/* Hints */
+.market-side-hints { 
+    position: absolute; top: 100%; left: 0; width: 100%; 
+    display: flex !important; justify-content: space-between; gap: 4px; 
+    padding: 4px 2px 0 2px; pointer-events: none; 
+}
+.market-side-hints .hint { flex: 1; font-size: 11px; color: #9ca3af; text-align: center; font-weight: 500; line-height: 1.3; }
+
+/* --- 5. AUTO REFRESH & ACTION BUTTON --- */
+.market-autorefresh-wrapper { position: relative; flex: 1; min-width: 140px; display: flex; flex-direction: column; justify-content: flex-end; }
+
+/* Trigger Style Đồng bộ Font */
+.market-autorefresh-trigger { 
+    display: flex; align-items: center; justify-content: space-between; 
+    height: 40px !important; padding: 0 12px; background: #fff; 
+    border: 1px solid #d1d5db; border-radius: 8px; 
+    cursor: pointer; 
+    font-size: 14px !important; /* Font size chuẩn */
+    font-weight: 600 !important; /* Font weight chuẩn */
+    color: #374151 !important; /* Màu chuẩn */
+    transition: all 0.2s; box-sizing: border-box; 
+}
+.market-autorefresh-trigger:hover { border-color: #9ca3af; background: #f9fafb; }
+.market-autorefresh-trigger.active { border-color: #f7a600; box-shadow: 0 0 0 3px rgba(247, 166, 0, 0.1); }
+.autorefresh-icon { margin-right: 8px; font-size: 15px; color: #9ca3af; } .autorefresh-icon.active-icon { color: #f7a600; }
+.autorefresh-text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } 
+.autorefresh-caret { font-size: 10px; color: #9ca3af; margin-left: 8px; }
+
+.bybit-market__form button[type="submit"] { 
+    margin: 0 !important; padding: 0 24px !important; 
+    font-size: 13.5px !important; line-height: 1 !important; 
+    background: #0066ff; color: #fff; border: none; border-radius: 8px; 
+    cursor: pointer; height: 40px !important; 
+    display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; 
+    text-transform: uppercase; font-weight: 700; white-space: nowrap; flex-shrink: 0; 
+    box-shadow: 0 2px 4px rgba(0, 102, 255, 0.2); transition: background 0.2s, transform 0.1s;
+}
+.bybit-market__form button[type="submit"]:hover { background: #005ce6; transform: translateY(-1px); }
+.bybit-market__form button[type="submit"]:active { transform: translateY(0); }
+
+.market-autorefresh-dropdown { position: absolute; top: calc(100% + 4px); right: 0; width: 100%; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); display: none; flex-direction: column; padding: 6px; z-index: 100; }
+.market-autorefresh-dropdown.show { display: flex; }
+.autorefresh-option { padding: 8px 12px; cursor: pointer; font-size: 13.5px; color: #374151; border-radius: 6px; transition: background 0.1s; }
+.autorefresh-option:hover { background: #f3f4f6; }
+.autorefresh-option.selected { color: #f7a600; font-weight: 600; background: #fffbeb; }
+
+/* --- 6. ADVANCED FILTERS & PAYMENT --- */
+.market-payment-wrapper { position: relative; width: 100%; height: 40px !important; }
+/* Trigger Payment Đồng bộ Font */
+.market-payment-trigger { 
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: space-between; 
+    padding: 0 12px; background: #fff; border: 1px solid #d1d5db; border-radius: 8px; 
+    cursor: pointer; 
+    font-size: 14px !important; 
+    font-weight: 600 !important; 
+    color: #111827 !important; /* Màu đen đậm */
+    user-select: none; transition: all 0.2s; box-sizing: border-box; 
+}
+.market-payment-trigger:hover { border-color: #9ca3af; background: #f9fafb; }
+.market-payment-trigger.active { border-color: #f7a600; box-shadow: 0 0 0 3px rgba(247, 166, 0, 0.1); }
+.payment-trigger-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 8px; }
+.payment-trigger-icon { font-size: 10px; color: #6b7280; }
+
+.market-payment-dropdown { position: absolute; top: calc(100% + 4px); left: 0; width: 320px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); z-index: 1000; display: none; flex-direction: column; padding: 12px; }
+.market-payment-dropdown.show { display: flex; }
+
+.payment-search-input { padding-left: 32px !important; height: 36px !important; border: 1px solid #d1d5db !important; font-size: 13px !important; background-image: none !important; }
+.payment-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 14px; }
+.payment-select-all { display: flex !important; align-items: center !important; padding: 10px 0; border-bottom: 1px solid #f3f4f6; margin-bottom: 8px; font-weight: 600; font-size: 13.5px; cursor: pointer; color: #111; width: 100%; }
+.payment-select-all input { width: 18px; height: 18px; margin-right: 10px; accent-color: #f7a600; cursor: pointer; margin: 0; }
+.payment-list-container { max-height: 250px; overflow-y: auto; overflow-x: hidden; margin-bottom: 12px; }
+.payment-item { display: flex !important; align-items: center !important; padding: 8px 8px; cursor: pointer; border-radius: 6px; margin-bottom: 2px; width: 100%; box-sizing: border-box; }
+.payment-item:hover { background: #f9fafb; }
+.payment-item-checkbox { width: 18px !important; height: 18px !important; margin: 0 10px 0 0 !important; accent-color: #f7a600; cursor: pointer; flex-shrink: 0; }
+.payment-item-decor { width: 4px; height: 16px; margin-right: 10px; border-radius: 2px; flex-shrink: 0; }
+.payment-item-text { font-size: 13.5px; color: #374151; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; text-align: left; }
+
+.payment-actions { display: flex; gap: 12px; padding-top: 4px; }
+.market-payment-dropdown button.btn-payment-confirm { flex: 1; padding: 0; height: 36px !important; background-color: #f7a600 !important; border: none !important; border-radius: 18px !important; font-size: 13px; font-weight: 700; color: #fff !important; cursor: pointer; }
+.market-payment-dropdown button.btn-payment-reset { flex: 1; padding: 0; height: 36px !important; background-color: #fff !important; border: 1px solid #d1d5db !important; border-radius: 18px !important; font-size: 13px; font-weight: 600; color: #374151 !important; }
+
+/* --- 7. INPUT GROUP FIAT --- */
+.market-input-group { display: flex; align-items: center; width: 100%; position: relative; height: 40px !important; }
+.market-input-group .market-fiat-input { flex: 1; border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; border-right: none !important; height: 100% !important; padding-left: 12px; border: 1px solid #d1d5db; border-top-left-radius: 8px; border-bottom-left-radius: 8px; font-size: 14px; outline: none; }
+.market-input-group .market-fiat-input:focus { border-color: #f7a600; box-shadow: 0 0 0 3px rgba(247, 166, 0, 0.15); z-index: 2; }
+.market-input-group .market-fiat-select { width: 100px !important; border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; height: 100% !important; background-color: #f9fafb !important; border: 1px solid #d1d5db; border-top-right-radius: 8px; border-bottom-right-radius: 8px; font-weight: 600 !important; color: #111827 !important; font-size: 14px !important; cursor: pointer; }
+.market-input-group .market-fiat-select:focus { border-color: #f7a600; z-index: 2; }
+
+/* --- 8. FILTERS BOX & LIST --- */
+.market-filters-box { 
+    background: #fff; 
+    padding: 0; 
+    border: 1px solid #e5e7eb; 
+    border-radius: 8px; 
+    margin: 12px 0 16px 0; 
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03); 
+    overflow: hidden; /* Bo góc mượt mà */
+}
+
+.market-filters-header { 
+    padding: 4px 12px; /* Giảm padding xuống rất nhỏ */
+    background: #fff; /* Nền trắng sạch */
+    border-bottom: 1px solid #f3f4f6; 
+    cursor: pointer; 
+    display: flex; 
+    align-items: center; 
+    transition: background-color 0.2s ease;
+    min-height: 28px; /* Chiều cao tối thiểu cực gọn */
+}
+
+.market-filters-header:hover {
+    background-color: #f9fafb; /* Hover xám nhẹ */
+}
+
+.market-filters-header.collapsed { 
+    border-bottom: none; 
+    background-color: #f9fafb; /* Khi đóng thì nền xám nhẹ để phân biệt */
+}
+.market-filters-header.collapsed:hover {
+    background-color: #f3f4f6;
+}
+
+.market-filters-toggle { 
+    font-size: 14px; 
+    font-weight: 600; 
+    color: #374151; 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    background: none; 
+    border: none; 
+    padding: 0; 
+    width: 100%; 
+    text-align: left; 
+    cursor: pointer;
+}
+
+.filters-icon {
+    font-size: 16px;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+}
+
+.filters-title {
+    flex: 1; /* Đẩy mũi tên sang phải */
+    text-transform: uppercase; /* Giữ viết hoa hoặc bỏ tùy ý */
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: #4b5563;
+}
+
+.filters-caret {
+    font-size: 12px;
+    color: #9ca3af;
+    transition: transform 0.2s ease;
+    margin-right: 4px;
+}
+
+/* Khi mở ra thì xoay mũi tên (cần JS toggle class rotate hoặc xử lý text, ở đây CSS hỗ trợ nếu class thay đổi) */
+.market-filters-header:not(.collapsed) .filters-title {
+    color: #111827; /* Đậm hơn khi mở */
+}
+
+.market-filters-body { 
+    padding: 20px; 
+    gap: 20px; 
+    background-color: #fff;
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+}
+
+.market-header-row { display: grid; grid-template-columns: minmax(180px, 1.05fr) minmax(140px, 0.9fr) minmax(260px, 1.45fr) minmax(180px, 1fr) minmax(140px, 0.85fr); gap: 16px; padding: 10px 16px; color: #6b7280; font-weight: 600; font-size: 13px; border-bottom: 1px solid #eee; background: #f9fafb; border-radius: 8px 8px 0 0; }
+.market-card { display: grid; grid-template-columns: minmax(180px, 1.05fr) minmax(140px, 0.9fr) minmax(260px, 1.45fr) minmax(180px, 1fr) minmax(140px, 0.85fr); gap: 16px; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: box-shadow 0.2s, transform 0.1s; }
+.market-card:hover { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transform: translateY(-1px); }
+.market-avatar { width: 40px; height: 40px; border-radius: 50%; background: #fff7ed; color: #b45309; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; border: 1px solid #ffedd5; }
+.market-maker__name { font-weight: 700; font-size: 15px; color: #111827; }
+.market-price__value { font-size: 20px; font-weight: 800; color: #111827; letter-spacing: -0.5px; }
+.market-chip { display: inline-flex; align-items: center; padding: 4px 10px; background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 20px; font-size: 12px; color: #374151; font-weight: 500; }
+
+@media (max-width: 1200px) { .market-card, .market-header-row { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .market-card, .market-header-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .market-card, .market-header-row { grid-template-columns: 1fr; } }
+
+/* --- 9. PAGINATION (FIX ALIGNMENT FINAL) --- */
+.bybit-market__pagination { 
+    margin-top: 20px; 
+    display: flex; 
+    align-items: center; 
+    flex-wrap: wrap; 
+    gap: 6px; 
+    font-size: 13px; 
+}
+
+/* FIX QUAN TRỌNG: Căn chỉnh container chứa các số trang */
+.bybit-page-numbers {
+    display: flex; /* Xếp các nút số thành hàng ngang */
+    align-items: center;
+    gap: 6px;
+}
+
+.bybit-page-btn, 
+.bybit-page-num, 
+.bybit-page-dots { 
+    padding: 0; 
+    width: 36px; 
+    height: 36px; 
+    display: inline-flex; /* Đổi thành inline-flex để an toàn hơn */
+    align-items: center; 
+    justify-content: center; 
+    border: 1px solid #e5e7eb; 
+    background: #fff; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    color: #374151; 
+    font-weight: 500; 
+    transition: all 0.2s; 
+    line-height: 1; 
+    box-sizing: border-box;
+    margin: 0 !important; /* Xóa margin mặc định nếu có */
+}
+
+/* Style riêng cho dấu ba chấm */
+.bybit-page-dots {
+    border: none;
+    background: transparent;
+    cursor: default;
+    font-weight: 700;
+    color: #9ca3af;
+    padding-bottom: 4px;
+}
+
+.bybit-page-btn:hover, 
+.bybit-page-num:hover { 
+    border-color: #d1d5db; 
+    background: #f9fafb; 
+}
+
+.bybit-page-num.active { 
+    background: #f7a600; 
+    border-color: #f7a600; 
+    color: #fff; 
+    font-weight: 700; 
+    box-shadow: 0 2px 4px rgba(247, 166, 0, 0.25);
+}
+
+.bybit-page-btn:disabled { 
+    opacity: 0.5; 
+    cursor: not-allowed; 
+    background-color: #f3f4f6;
+}
+
+/* Dòng hiển thị tổng số trang (Trang 1 / 10) */
+.bybit-page-total {
+    margin-left: 8px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.bybit-market__form button, .bybit-market__form input, .bybit-market__form select { font-family: inherit; }
+
+/* --- 10. STYLE STATUS BAR --- */
+/* FIX FINAL: Ẩn dòng status nằm TRÊN bộ lọc (thường là dòng thừa) */
+.bybit-market__form > .bybit-market__status {
+    display: none !important;
+}
+
+/* Chỉ hiển thị dòng status nằm DƯỚI bộ lọc (nếu có class riêng) hoặc ép chỉ hiện 1 cái */
+/* Giả sử dòng hiện % nằm ở vị trí khác, ta ẩn dòng chữ tĩnh "Đang tải dữ liệu..." */
+.bybit-market p:contains("Đang tải dữ liệu...") {
+    display: none !important;
+}
+
+/* Style cho dòng trạng thái nhỏ gọn, giống ghi chú */
+.bybit-market__status { 
+    display: block !important;
+    margin-top: 12px; /* Cách bộ lọc ra 1 chút */
+    margin-bottom: 8px; 
+    font-size: 13px !important; /* Chữ nhỏ */
+    color: #6b7280; /* Màu xám nhạt */
+    font-style: italic;
+    white-space: pre-line; 
+    font-weight: 400 !important;
+}
+
+/* Ẩn dòng progress text to đậm */
+.bybit-market__progress-text { display: none !important; }
+
+/* Ẩn luôn thanh progress nếu muốn gọn gàng */
+.bybit-market__progress { display: none !important; }
+
+.market-empty { padding: 24px; background: #f9fafb; border: 1px dashed #d1d5db; border-radius: 8px; color: #6b7280; text-align: center; }
+
+/* Ẩn bớt loading thừa nếu có */
+.market-list-loading-placeholder { display: none !important; }
+
+/* --- 11. FIX: HIDE LEGACY ELEMENTS --- */
+.market-autorefresh-control,
+.market-autorefresh__status,
+.market-autorefresh__select,
+.market-autorefresh__toggle,
+.bybit-market__form > label:last-of-type,
+.bybit-market__form > div:last-of-type > select,
+.bybit-market__form > label.bybit-market__side-label:nth-last-of-type(1)
+{ display: none !important; }
+
+/* FIX: Loại bỏ mũi tên và style input cho checkbox trong bộ lọc */
+.market-filter-item input[type="checkbox"] {
+    -webkit-appearance: checkbox !important; /* Khôi phục checkbox mặc định */
+    -moz-appearance: checkbox !important;
+    appearance: checkbox !important;
+    
+    background-image: none !important;
+    height: 18px !important;
+    width: 18px !important;
+    padding: 0 !important;
+    margin: 0 8px 0 0 !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 4px !important;
+    line-height: normal !important;
+    display: inline-block;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.market-filter-checkbox {
+    display: flex;
+    align-items: center;
+    height: 40px; 
+    cursor: pointer;
+    user-select: none;
+}
+
+/* --- 12. TOP PAGINATION INFO --- */
+.market-status-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Căn đáy để thẳng hàng với dòng status */
+    margin-bottom: 8px;
+    margin-top: 12px;
+}
+
+/* Ghi đè margin của status cũ để nằm trong container */
+.market-status-container .bybit-market__status {
+    margin: 0 !important;
+}
+
+.market-top-pagination {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    white-space: nowrap;
+}
